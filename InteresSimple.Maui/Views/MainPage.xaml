@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:InteresSimple.Maui.ViewModels"
              x:Class="InteresSimple.Maui.Views.MainPage"
              Title="Interes Simple">
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel/>
+    </ContentPage.BindingContext>
 
 
     <VerticalStackLayout
@@ -21,16 +25,17 @@
                        Text="Monto Inical:"
                        VerticalOptions="Center"/>
                 <Entry Grid.Row="0"
-                       Text="1000"
+                       
                        Grid.Column="1"
-                       Grid.ColumnSpan="2"/>
+                       Grid.ColumnSpan="2"
+                       Text="{Binding MontoInicial}"/>
                 <Label Grid.Row="1"
                        Grid.Column="0"
                        Text="Tasa de interes(%)"
                        VerticalOptions="Center"/>
                 <Entry Grid.Row="1"
                        Grid.Column="1"
-                       Text="15"
+                       Text="{Binding TasaInteres}"
                        Grid.ColumnSpan="2"/>
                 <Label Grid.Row="2"
                        Grid.Column="0"
@@ -38,7 +43,7 @@
                        VerticalOptions="Center"/>
                 <Entry Grid.Row="2"
                        Grid.Column="1"
-                       Text="4"
+                       Text="{Binding DuracionAnios}"
                        Grid.ColumnSpan="2"/>
 
 
@@ -52,12 +57,13 @@
 
             <Button 
              Text="Calcular" 
-             WidthRequest="120"/>
+             WidthRequest="120"
+             Command="{Binding CalcularCommand}"/>
 
             <Button 
              Text="Limpiar" 
              WidthRequest="120" 
-             TextColor="White"/>
+             Command="{Binding LimpiarCommand}"/>
 
         </HorizontalStackLayout>
 
@@ -76,7 +82,7 @@
                     />
                 <Label
                  Grid.Row="2" 
-                 Text="$6,000.00"
+                 Text="{Binding InteresDelPeriodo}"
                  HorizontalOptions="Center"/>
                 <Label 
                 Grid.Row="4" 
@@ -85,7 +91,7 @@
                 <Label 
                  Grid.Row="6" 
                  HorizontalOptions="Center"    
-                 Text="$16,000.00"/>
+                 Text="{Binding ImporteTotalPagado}"/>
             </Grid>
         </Border>
 
