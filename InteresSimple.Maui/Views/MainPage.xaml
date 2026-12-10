@@ -2,6 +2,95 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="InteresSimple.Maui.Views.MainPage"
-             Title="MainPage">
-    
+             Title="Interes Simple">
+
+
+    <VerticalStackLayout
+        Padding="24"
+        Spacing="12">
+        <Border>
+            <Grid
+                RowDefinitions="Auto, Auto, Auto, Auto"
+                ColumnDefinitions="Auto, *, Auto"
+                Padding="40"
+                RowSpacing="40"
+                ColumnSpacing="8">
+
+                <Label Grid.Row="0"
+                       Grid.Column="0"
+                       Text="Monto Inical:"
+                       VerticalOptions="Center"/>
+                <Entry Grid.Row="0"
+                       Text="1000"
+                       Grid.Column="1"
+                       Grid.ColumnSpan="2"/>
+                <Label Grid.Row="1"
+                       Grid.Column="0"
+                       Text="Tasa de interes(%)"
+                       VerticalOptions="Center"/>
+                <Entry Grid.Row="1"
+                       Grid.Column="1"
+                       Text="15"
+                       Grid.ColumnSpan="2"/>
+                <Label Grid.Row="2"
+                       Grid.Column="0"
+                       Text="Duracion en años"
+                       VerticalOptions="Center"/>
+                <Entry Grid.Row="2"
+                       Grid.Column="1"
+                       Text="4"
+                       Grid.ColumnSpan="2"/>
+
+
+
+            </Grid>
+
+        </Border>
+        <HorizontalStackLayout
+             HorizontalOptions="Center" 
+             Spacing="24">
+
+            <Button 
+             Text="Calcular" 
+             WidthRequest="120"/>
+
+            <Button 
+             Text="Limpiar" 
+             WidthRequest="120" 
+             TextColor="White"/>
+
+        </HorizontalStackLayout>
+
+        <Border>
+          <Grid
+           RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto"
+           ColumnDefinitions="*, Auto"
+           Padding="16"
+           RowSpacing="8"
+           ColumnSpacing="4">
+
+                <Label 
+                Grid.Row="0" 
+                Grid.Column="0" 
+                Text="IMPORTE DEL INTERES ANUAL:"
+                    />
+                <Label
+                 Grid.Row="2" 
+                 Text="$6,000.00"
+                 HorizontalOptions="Center"/>
+                <Label 
+                Grid.Row="4" 
+                Grid.Column="0"
+                Text="IMPORTE DEL PRESTAMO AL FINAL DEL PERIODO:"/>
+                <Label 
+                 Grid.Row="6" 
+                 HorizontalOptions="Center"    
+                 Text="$16,000.00"/>
+            </Grid>
+        </Border>
+
+
+    </VerticalStackLayout>
+
+
 </ContentPage>
